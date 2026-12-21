@@ -39,9 +39,12 @@ def main() -> None:
 
     if a.cmd == "build":
         from .tasks import build_audit, build_expert, build_hard
+        from .induce import build_induce
+        from .plan import build_plan
         os.makedirs(os.path.join(ROOT, "tasks"), exist_ok=True)
         for stem, tasks in (("sample", build(a.per_family, a.seed)), ("hard", build_hard(a.seed)),
-                            ("expert", build_expert(a.seed)), ("audit", build_audit(a.seed))):
+                            ("expert", build_expert(a.seed)), ("audit", build_audit(a.seed)),
+                            ("induce", build_induce(a.seed)), ("plan", build_plan(a.seed))):
             n = len(tasks)
             for suffix, view in ((".jsonl", lambda t: t), (".public.jsonl", public_view)):
                 path = os.path.join(ROOT, "tasks", f"{stem}{n}{suffix}")

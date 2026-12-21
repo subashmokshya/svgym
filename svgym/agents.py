@@ -48,6 +48,10 @@ def reference(ep: Episode):
     elif fam == "audit":
         yield {"tool": "submit", "args": {"answer": {"violations": [{"bar": v["bar"], "rule": v["rule"]}
                                                                      for v in h["violations"]]}}}
+    elif fam == "plan":
+        yield {"tool": "submit", "args": {"answer": {"take": h["best_take"]}}}
+    elif fam == "induce":
+        yield {"tool": "submit", "args": {"answer": dict(h["truth"])}}
     elif fam in ("resolve", "reconcile"):
         yield {"tool": "submit", "args": {"answer": dict(h)}}
     elif fam == "session":

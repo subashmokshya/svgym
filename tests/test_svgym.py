@@ -231,3 +231,36 @@ def test_session_halts_after_a_timed_close_below_the_loss_limit():
                 eq -= e["price"] * e["size"] * FEE_RATE
             elif e["kind"] == "exit":
                 eq += e["pnl"]
+
+
+def test_induce_truth_passes_and_wrong_numbers_fail():
+    from svgym.induce import build_induce, grade_induce
+    for t in build_induce(0, 3):
+        truth = t["hidden"]["truth"]
+        assert grade_induce(t, truth)["passed"]
+        assert not grade_induce(t, dict(truth, hold_bars=truth["hold_bars"] + 3))["passed"]
+        assert not grade_induce(t, dict(truth, risk_low_pct=round(truth["risk_low_pct"] / 2, 2)))["passed"]
+        assert not grade_induce(t, {"hold_bars": "x"})["passed"]
+        assert not grade_induce(t, None)["passed"]
+        assert "truth" not in t["prompt"] and str(truth["min_conf"]) + " and its stop" not in t["prompt"]
+
+
+def test_induce_reference_agent_passes():
+    from svgym.agents import run_agent
+    from svgym.induce import build_induce
+    assert all(r["passed"] for r in run_agent("reference", build_induce(0, 3)))
+    assert not any(r["passed"] for r in run_agent("idle", build_induce(0, 3)))
+
+
+def test_plan_best_set_passes_and_shortcuts_fail():
+    import json, os
+    from svgym.plan import grade_plan
+    path = os.path.join(os.path.dirname(__file__), "..", "tasks", "plan6.jsonl")
+    t = json.loads(open(path).readline())
+    h = t["hidden"]
+    ids = [s["id"] for ss in h["signals"].values() for s in ss]
+    assert grade_plan(t, {"take": h["best_take"]})["passed"]
+    assert not grade_plan(t, {"take": ids})["passed"]
+    assert not grade_plan(t, {"take": []})["passed"]
+    assert not grade_plan(t, {"take": ["S999"]})["passed"]
+    assert not grade_plan(t, "S1")["passed"]

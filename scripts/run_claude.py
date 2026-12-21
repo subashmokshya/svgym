@@ -31,6 +31,7 @@ PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0),
           "claude-opus-5-5": (4.0, 20.0), "claude-fable-5-2": (8.0, 40.0)}
 SYSTEM = ("You are working one task in a trading environment. Everything you need is in the task and the "
           "tools. Act only through the tools, and end by calling submit or finish as the task says.")
+TASK_CAP = 0.60       # USD; a task that reaches this is stopped and graded as it stands
 MAX_TOKENS = 48000    # room for long reasoning; 8,000 cut audit answers off before any tool call
 _lock = threading.Lock()
 
@@ -70,11 +71,18 @@ def run_task(client, model: str, task: dict) -> dict:
     usd, turns, tok_in, tok_out, note, info = 0.0, 0, 0, 0, "", None
     while info is None:
         turns += 1
+        if usd >= TASK_CAP:               # one long task must not be able to spend the whole budget
+            note = f"task spend limit ${TASK_CAP:g}"
+            break
         with client.messages.stream(model=model, max_tokens=MAX_TOKENS, system=SYSTEM, tools=tools,
                                     messages=messages, cache_control={"type": "ephemeral"}) as stream:
             resp = stream.get_final_message()
         u = resp.usage
         usd += cost(model, u)
+        with _lock:                       # every call is logged as it happens, so a stopped run still counts
+            with open(SPEND, "a") as f:
+                f.write(json.dumps({"ts": int(time.time()), "model": model, "task": task["id"],
+                                    "usd": round(cost(model, u), 5), "call": turns}) + "\n")
         tok_in += u.input_tokens + (getattr(u, "cache_read_input_tokens", 0) or 0) + \
             (getattr(u, "cache_creation_input_tokens", 0) or 0)
         tok_out += u.output_tokens
@@ -121,9 +129,6 @@ def run_task(client, model: str, task: dict) -> dict:
         json.dump({"task": task["id"], "model": model, "system": SYSTEM, "messages": trace,
                    "result": {k: row[k] for k in ("score", "passed", "checks", "steps", "usd")}}, f)
     with _lock:
-        with open(SPEND, "a") as f:
-            f.write(json.dumps({"ts": int(time.time()), "model": model, "task": task["id"],
-                                "usd": round(usd, 5)}) + "\n")
         with open(os.path.join(RESULTS, model + ".jsonl"), "a") as f:
             f.write(json.dumps(row) + "\n")
     return row

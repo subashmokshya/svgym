@@ -46,6 +46,12 @@ def grade_answer(task: dict, answer) -> dict:
         return _result({"value": _num(answer) == want})
     if fam == "order":
         return _grade_order(h, answer)
+    if fam == "plan":
+        from .plan import grade_plan
+        return grade_plan(task, answer)
+    if fam == "induce":
+        from .induce import grade_induce
+        return grade_induce(task, answer)
     if fam == "audit":
         got = answer.get("violations") if isinstance(answer, dict) else None
         want = {v["bar"]: v.get("rules_ok", [v["rule"]]) for v in h["violations"]}

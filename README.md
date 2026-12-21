@@ -117,6 +117,19 @@ print(reward, info["checks"])
 - `scripts/run_claude.py`: runs Claude models on a task file under a spend cap
 - `DATASHEET.md`: design choices, known limits and what has not been tested
 
+## The judgment tier
+
+Two families where the agent has to work something out instead of following a rulebook.
+
+| Family | What the agent does | How it is graded |
+|---|---|---|
+| `induce` | Sees a desk's full log, every signal and every bar, and the rulebook with seven numbers hidden; supplies numbers that reproduce the log | The rulebook is replayed with the submitted numbers; any set that reproduces the log passes |
+| `plan` | Sees the whole session afterwards and chooses which signals the desk should have acted on to end with the most equity | The desk is replayed with the choice; it passes if the final equity is within 0.01 USDC of the best found by exhaustive search |
+
+`tasks/induce8.jsonl` and `tasks/plan6.jsonl`. Claude Sonnet 5.5 passed 4 of 4 `induce` tasks it was given. No model result for `plan` is published yet.
+
+More about the benchmark and the related datasets: https://www.signalview.xyz/llm-trading-benchmark and https://www.signalview.xyz/trading-data-for-ai
+
 ## Licence
 
 MIT. See `LICENSE`. Contact: community@signalview.xyz
