@@ -26,6 +26,14 @@ Each family has 10 tasks in the sample. Tasks are generated from a seed, so the 
 
 `scripts/fetch_data.py` rebuilds all three from public endpoints.
 
+## More data
+
+The environment ships with a small frozen data set. The full decision records behind it (millions of backtested trades across Hyperliquid markets: what a rule saw, what it did, how it ended) are separate:
+
+- Free sample: [huggingface.co/datasets/signalview/perps-decisions-sample](https://huggingface.co/datasets/signalview/perps-decisions-sample)
+- BTC pack (5 USDC) and the full set (499 USDC): [signalview.xyz/pay](https://www.signalview.xyz/pay)
+- For agents, pay per request with no account: [signalview.xyz/start.json](https://www.signalview.xyz/start.json)
+
 ## Run it
 
 Python 3.10 or newer, standard library only.
