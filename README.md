@@ -116,7 +116,7 @@ print(reward, info["checks"])
 
 ## On Prime Intellect's Environments Hub format
 
-`prime/` holds the same tasks as a [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment, `svgym-trading`: each task serves its own tools over MCP and is scored by the same graders. From a verifiers checkout:
+Published as [`signalview/svgym-trading`](https://app.primeintellect.ai/dashboard/environments/signalview/svgym-trading) (`prime env install signalview/svgym-trading`). `prime/` holds the same tasks as a [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment, `svgym-trading`: each task serves its own tools over MCP and is scored by the same graders. From a verifiers checkout:
 
 ```bash
 uv pip install -e path/to/svgym/prime

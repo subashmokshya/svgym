@@ -4,6 +4,8 @@ Run a perpetual-futures desk by the rulebook. An agent sizes positions inside a 
 
 Source and full write-up: https://github.com/subashmokshya/svgym
 
+Install: `prime env install signalview/svgym-trading`
+
 ## Tiers
 
 Pick one with `--taskset.tier` (default `core`; `all` loads everything).

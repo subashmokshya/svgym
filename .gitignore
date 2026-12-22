@@ -10,3 +10,4 @@ results/traces/
 __pycache__/
 *.egg-info/
 outputs/
+.prime/
