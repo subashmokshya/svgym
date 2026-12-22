@@ -6,3 +6,7 @@ backfill/calls/
 backfill/hlcache/
 backfill/*.done
 results/traces/
+
+__pycache__/
+*.egg-info/
+outputs/

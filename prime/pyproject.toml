@@ -1,0 +1,18 @@
+[project]
+name = "svgym-trading"
+version = "0.1.0"
+description = "svgym-trading — run a perpetual-futures desk by the rulebook: sizing, orders, ledger checks, bar-by-bar sessions and audits, with deterministic graders on real Hyperliquid bars."
+requires-python = ">=3.11"
+dependencies = ["verifiers"]
+license = "MIT"
+readme = "README.md"
+
+[project.urls]
+Repository = "https://github.com/subashmokshya/svgym"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["svgym_trading"]

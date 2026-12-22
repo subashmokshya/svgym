@@ -114,6 +114,18 @@ print(reward, info["checks"])
 
 `tasks/sample50.public.jsonl` is the same set without the answer keys, for handing to an agent or a third party. `tasks/sample50.jsonl` includes the `hidden` part the grader needs.
 
+## On Prime Intellect's Environments Hub format
+
+`prime/` holds the same tasks as a [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment, `svgym-trading`: each task serves its own tools over MCP and is scored by the same graders. From a verifiers checkout:
+
+```bash
+uv pip install -e path/to/svgym/prime
+uv run vf-validate svgym-trading --taskset.tier all --runtime.type subprocess   # no model needed
+uv run vf-run svgym-trading -n 5 -r 1
+```
+
+The model-free checks pass for all 98 tasks (the reference solution passes, an untouched task does not), and `prime/tests` checks that the tool path gives the same grade as the gym's own loop. It has not yet been run end to end with a model through verifiers. `scripts/sync_prime.sh` refreshes the copy of the gym inside the package.
+
 ## Files
 
 - `svgym/sim.py`: the simulator (lots, ticks, fees, isolated margin, stops, targets, liquidation)
