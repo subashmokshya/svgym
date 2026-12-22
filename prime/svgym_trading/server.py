@@ -12,9 +12,9 @@ from typing import Any, cast
 
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.types import CallToolResult, TextContent, Tool
+from pydantic import Field
 
 import verifiers.v1 as vf
-from pydantic import Field
 from svgym_trading.gym.env import Episode, tool_schemas
 
 
