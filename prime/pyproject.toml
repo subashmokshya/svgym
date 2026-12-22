@@ -3,7 +3,7 @@ name = "svgym-trading"
 version = "0.1.0"
 description = "svgym-trading — run a perpetual-futures desk by the rulebook: sizing, orders, ledger checks, bar-by-bar sessions and audits, with deterministic graders on real Hyperliquid bars."
 requires-python = ">=3.11"
-dependencies = ["verifiers"]
+dependencies = ["verifiers>=0.2.0"]
 license = "MIT"
 readme = "README.md"
 
