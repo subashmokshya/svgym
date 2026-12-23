@@ -1,6 +1,6 @@
 [project]
 name = "svgym-trading"
-version = "0.1.1"
+version = "0.1.2"
 description = "svgym-trading — run a perpetual-futures desk by the rulebook: sizing, orders, ledger checks, bar-by-bar sessions and audits, with deterministic graders on real Hyperliquid bars."
 requires-python = ">=3.11"
 dependencies = ["verifiers>=0.2.0"]

@@ -38,6 +38,13 @@ uv run vf-run svgym-trading -n 5 -r 1
 
 On the original harness (one run each, December 2026), Claude Haiku 5.5 passed 47 of 50 core tasks, 15 of 20 hard tasks and 1 of 6 expert sessions; Claude Sonnet 5.5 passed all 20 hard tasks. The rule-following tiers separate small models and do not trouble large ones. Those figures were not re-measured through this package.
 
+Through this package (verifiers, tools only, one run per task, December 2026), `PrimeIntellect/INTELLECT-4-free` passed 45 of 50 core tasks (sizing 10/10, order 10/10, ledger 10/10, trade 8/10, feed 7/10). On the hard tier 18 of 20 tasks finished and all 18 passed; two `session` tasks did not finish because the free endpoint returned errors, and are not counted either way.
+
+```bash
+uv run vf-run svgym-trading -m PrimeIntellect/INTELLECT-4-free -n 50 -r 1 -c 3 \
+  --env.taskset.tier core --env.agent.harness.id null --env.agent.runtime.type subprocess
+```
+
 ## Limits
 
 The strategies in the tasks are textbook rules, not ones that make money, and nothing here is financial advice. Bars cover a short period of 2026. Funding is not charged in the simulator.
