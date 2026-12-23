@@ -1,0 +1,55 @@
+{
+ "model": "PrimeIntellect/INTELLECT-4-free",
+ "harness": "null (MCP tools only)",
+ "runs_per_task": 1,
+ "date": "2026-12-22/23",
+ "tiers": {
+  "core": {
+   "tasks": 50,
+   "finished": 50,
+   "passed": 45,
+   "by_family": {
+    "sizing": {
+     "finished": 10,
+     "passed": 10
+    },
+    "order": {
+     "finished": 10,
+     "passed": 10
+    },
+    "feed": {
+     "finished": 10,
+     "passed": 7
+    },
+    "ledger": {
+     "finished": 10,
+     "passed": 10
+    },
+    "trade": {
+     "finished": 10,
+     "passed": 8
+    }
+   }
+  },
+  "hard": {
+   "tasks": 20,
+   "finished": 18,
+   "passed": 18,
+   "by_family": {
+    "resolve": {
+     "finished": 7,
+     "passed": 7
+    },
+    "reconcile": {
+     "finished": 7,
+     "passed": 7
+    },
+    "session": {
+     "finished": 4,
+     "passed": 4
+    }
+   }
+  }
+ },
+ "note": "Two hard-tier session tasks did not finish: the free endpoint returned provider errors after long stalls. They are not counted as passed or failed."
+}

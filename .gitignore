@@ -11,3 +11,5 @@ __pycache__/
 *.egg-info/
 outputs/
 .prime/
+results/prime/*/
+results/prime/*.log

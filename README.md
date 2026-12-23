@@ -124,7 +124,7 @@ uv run vf-validate svgym-trading --taskset.tier all --runtime.type subprocess   
 uv run vf-run svgym-trading -n 5 -r 1
 ```
 
-The model-free checks pass for all 98 tasks (the reference solution passes, an untouched task does not), and `prime/tests` checks that the tool path gives the same grade as the gym's own loop. It has not yet been run end to end with a model through verifiers. `scripts/sync_prime.sh` refreshes the copy of the gym inside the package.
+The model-free checks pass for all 98 tasks (the reference solution passes, an untouched task does not), and `prime/tests` checks that the tool path gives the same grade as the gym's own loop. It has been run end to end with one model through verifiers (Prime Intellect's free `INTELLECT-4-free`, tools only, one run per task, December 2026): 45 of 50 core tasks passed every check (sizing 10/10, order 10/10, ledger 10/10, trade 8/10, feed 7/10), and 18 of the 20 hard tasks finished and all 18 passed. The other two, both `session` tasks, did not finish because the free endpoint returned errors; they are not counted either way. Counts are in `results/prime/summary.json`. `scripts/sync_prime.sh` refreshes the copy of the gym inside the package.
 
 ## Files
 
